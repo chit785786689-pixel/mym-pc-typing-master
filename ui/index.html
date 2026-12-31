@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYM-PC Typing Master — မြန်မာ • English လက်ကွက်လေ့ကျင့်စက်</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c77b0a'/%3E%3Crect x='5' y='6' width='22' height='16' rx='4' fill='%23fffdf9'/%3E%3Ctext x='16' y='19' text-anchor='middle' font-size='13' font-weight='700' fill='%23c77b0a' font-family='sans-serif'%3E%E1%80%80%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="MYM-PC Typing Master: Offline PC typing tutor for Myanmar Unicode (Pyidaungsu/Myanmar3) and English QWERTY with hand placement guide, live keyboard, speed tests, and 3 typing games." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="6" y="7" width="16" height="12" rx="3" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5"/>
+            <text x="14" y="16.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Padauk Book, sans-serif">က</text>
+            <line x1="9" y1="22" x2="19" y2="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>MYM-PC Typing Master</h1>
+          <span class="brand-sub">မြန်မာ • English လက်ကွက်လေ့ကျင့်စက်</span>
+        </div>
+      </div>
+
+      <!-- Language Segmented Control -->
+      <div class="lang-switch" role="group" aria-label="Typing Language">
+        <button id="btnLangMy" class="lang-btn active" data-lang="my" type="button">
+          <span class="lang-badge">မြန်မာ</span>
+          <span class="lang-meta">Pyidaungsu</span>
+        </button>
+        <button id="btnLangEn" class="lang-btn" data-lang="en" type="button">
+          <span class="lang-badge">English</span>
+          <span class="lang-meta">QWERTY</span>
+        </button>
+      </div>
+
+      <!-- Mode Navigation -->
+      <nav class="mode-nav" aria-label="Practice Modes">
+        <button class="mode-tab active" data-mode="lesson" id="tabLesson" type="button">သင်ခန်းစာ</button>
+        <button class="mode-tab" data-mode="timed" id="tabTimed" type="button">အမြန်နှုန်း</button>
+        <button class="mode-tab" data-mode="custom" id="tabCustom" type="button">စိတ်ကြိုက်</button>
+        <button class="mode-tab" data-mode="game" id="tabGame" type="button">ဂိမ်းများ</button>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="top-controls">
+        <button id="btnInputMode" class="pill-btn" type="button" title="Myanmar Input Engine">
+          <span class="dot-live"></span>
+          <span id="inputModeLabel">Built-in MM3</span>
+        </button>
+
+        <button id="btnSound" class="icon-btn active" type="button" title="Key Sound (အသံ)" aria-label="Toggle Sound">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+
+        <button id="btnFingers" class="icon-btn active" type="button" title="လက်ထားပုံ ထားနည်း လမ်းညွှန် (Hand & Finger Guide)" aria-label="Open Hand Placement Guide">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+          </svg>
+        </button>
+
+        <div class="theme-swatches" role="group" aria-label="Themes">
+          <button class="swatch swatch-gold active" data-theme="gold" title="ရွှေတိဂုံ အလင်း (Golden Light)" type="button"></button>
+          <button class="swatch swatch-jade" data-theme="jade" title="ကျောက်စိမ်း အမှောင် (Jade Dark)" type="button"></button>
+          <button class="swatch swatch-sakura" data-theme="sakura" title="ချယ်ရီ နု (Sakura Paper)" type="button"></button>
+        </div>
+
+        <button id="btnStats" class="icon-btn" type="button" title="တိုးတက်မှုမှတ်တမ်း (Progress & Stats)" aria-label="Open Stats">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="workspace" id="workspace">
+      <!-- Left Lesson Sidebar (visible in Lesson mode) -->
+      <aside class="lesson-sidebar" id="lessonSidebar" aria-label="Lessons List">
+        <div class="sidebar-head">
+          <div>
+            <h2 id="sidebarTitle">မြန်မာစာ သင်ခန်းစာများ</h2>
+            <p id="sidebarProgressText">0 / 16 ပြီးမြောက်</p>
+          </div>
+          <span class="star-counter" id="totalStarsBadge">★ 0</span>
+        </div>
+        <div class="lesson-list" id="lessonList"></div>
+      </aside>
+
+      <!-- Main Typing Practice / Timed / Custom Stage -->
+      <section class="typing-stage" id="typingStage">
+        <div class="stage-header">
+          <div class="lesson-meta">
+            <span class="lesson-pill" id="activeBadge">အခြေခံ ၁</span>
+            <div>
+              <h2 class="stage-title" id="activeTitle">အလယ်တန်း နှင့် အခြေခံဗျည်းများ</h2>
+              <p class="stage-sub" id="activeSubtitle">Home Row • က ပ န တ မ + ေ ိ ု ူ ါ ့ း</p>
+            </div>
+          </div>
+
+          <!-- Timed Mode Selector -->
+          <div class="timed-options hidden" id="timedOptions">
+            <button class="time-chip" data-seconds="30" type="button">30s</button>
+            <button class="time-chip active" data-seconds="60" type="button">60s</button>
+            <button class="time-chip" data-seconds="120" type="button">120s</button>
+            <button class="btn-soft" id="btnNewPassage" type="button">စာသားအသစ် ↻</button>
+          </div>
+
+          <!-- Custom Mode Controls -->
+          <div class="custom-options hidden" id="customOptions">
+            <button class="btn-soft" id="btnEditCustom" type="button">စာသားပြင်မည် ✎</button>
+          </div>
+
+          <!-- Live Stats Strip -->
+          <div class="metrics-strip">
+            <div class="metric-item">
+              <span class="metric-val" id="metricWpm">0</span>
+              <span class="metric-lbl">WPM</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val" id="metricAcc">100%</span>
+              <span class="metric-lbl">တိကျမှု</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val" id="metricStreak">0</span>
+              <span class="metric-lbl">Streak</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val" id="metricTime">0:00</span>
+              <span class="metric-lbl">အချိန်</span>
+            </div>
+            <button id="btnRestart" class="btn-restart" type="button" title="ပြန်စမည် (Esc)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>ပြန်စ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Text Input Box -->
+        <div class="custom-editor-panel hidden" id="customEditorPanel">
+          <textarea id="customTextarea" rows="3" placeholder="လေ့ကျင့်လိုသော မြန်မာစာ သို့မဟုတ် English စာသားကို ဤနေရာတွင် ရိုက်ထည့်ပါ သို့မဟုတ် Paste လုပ်ပါ..."></textarea>
+          <div class="custom-editor-actions">
+            <div class="custom-samples">
+              <button class="chip-sample" id="btnSampleMy" type="button">မြန်မာ နမူနာ</button>
+              <button class="chip-sample" id="btnSampleEn" type="button">English Sample</button>
+            </div>
+            <button class="btn-primary" id="btnStartCustom" type="button">လေ့ကျင့်မှု စတင်မည် →</button>
+          </div>
+        </div>
+
+        <!-- Thin Progress Track -->
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Typing Canvas Card -->
+        <div class="typing-card" id="typingCard" tabindex="0">
+          <input id="hiddenInput" class="sr-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing Input" />
+
+          <div class="focus-hint" id="focusHint">စတင်ရိုက်နှိပ်ရန် ဤနေရာကို နှိပ်ပါ သို့မဟုတ် ကီးဘုတ်မှ တိုက်ရိုက်ရိုက်ပါ</div>
+
+          <div class="typing-text lang-my" id="typingText" aria-live="off"></div>
+
+          <!-- Live Composing & Syllable Guide Bar -->
+          <div class="guide-bar">
+            <div class="finger-guide" id="fingerGuide">
+              <span class="guide-hand-dot" id="guideHandDot"></span>
+              <span class="guide-finger-text" id="guideFingerText">ညာ လက်ညှိုး • Right Index</span>
+              <span class="guide-arrow">→</span>
+              <kbd class="guide-kbd" id="guideKeyCombo">u</kbd>
+              <span class="guide-char" id="guideTargetChar">က</span>
+            </div>
+
+            <div class="syllable-breakdown" id="syllableBreakdown">
+              <span class="breakdown-label">စာလုံးဖွဲ့စည်းပုံ:</span>
+              <span class="breakdown-steps" id="breakdownSteps"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Sculpted Mechanical Keyboard + Mini Hand Guide -->
+        <div class="keyboard-deck">
+          <div class="keyboard-container" id="keyboardContainer" aria-label="Interactive Keyboard Guide"></div>
+
+          <div class="deck-footer">
+            <button class="hand-diagram hand-diagram-btn" id="handDiagram" type="button" title="လက်ထားပုံ ထားနည်း လမ်းညွှန်ဖွင့်ရန် နှိပ်ပါ">
+              <div class="hand-group">
+                <span class="hand-label">ဘယ်လက်</span>
+                <div class="finger-pills">
+                  <span class="f-dot f-L5" data-f="L5"></span>
+                  <span class="f-dot f-L4" data-f="L4"></span>
+                  <span class="f-dot f-L3" data-f="L3"></span>
+                  <span class="f-dot f-L2" data-f="L2"></span>
+                  <span class="f-dot f-THUMB" data-f="THUMB"></span>
+                </div>
+              </div>
+              <div class="hand-divider"></div>
+              <div class="hand-group">
+                <div class="finger-pills">
+                  <span class="f-dot f-THUMB" data-f="THUMB"></span>
+                  <span class="f-dot f-R2" data-f="R2"></span>
+                  <span class="f-dot f-R3" data-f="R3"></span>
+                  <span class="f-dot f-R4" data-f="R4"></span>
+                  <span class="f-dot f-R5" data-f="R5"></span>
+                </div>
+                <span class="hand-label">ညာလက်</span>
+              </div>
+            </button>
+
+            <div class="ime-tip" id="imeTip">
+              <strong>Built-in Pyidaungsu / Myanmar3:</strong> Windows ကီးဘုတ် English ထားရုံဖြင့် မြန်မာစာ တိုက်ရိုက်ရိုက်နိုင်ပါသည် (ဥပမာ- <code>a</code> + <code>u</code> = ကေ)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3-GAME ARCADE STAGE ================= -->
+      <section class="game-stage hidden" id="gameStage">
+        <!-- Game Switcher Top Strip -->
+        <div class="arcade-switcher">
+          <div class="arcade-tabs" role="tablist" aria-label="Typing Games">
+            <button class="arcade-tab active" data-game="race" id="btnSelectRace" type="button">
+              <span class="a-icon">🏎️</span>
+              <span>စာကြောင်း ပြိုင်ကား (Sentence Race)</span>
+            </button>
+            <button class="arcade-tab" data-game="rain" id="btnSelectRain" type="button">
+              <span class="a-icon">🌧️</span>
+              <span>စာလုံးမိုး (Word Rain)</span>
+            </button>
+            <button class="arcade-tab" data-game="balloon" id="btnSelectBalloon" type="button">
+              <span class="a-icon">🎈</span>
+              <span>ပူဖောင်းဖောက် (Balloon Pop)</span>
+            </button>
+          </div>
+
+          <div class="game-controls">
+            <div class="diff-group">
+              <button class="diff-btn active" data-diff="easy" type="button">အလွယ်</button>
+              <button class="diff-btn" data-diff="medium" type="button">အလတ်</button>
+              <button class="diff-btn" data-diff="hard" type="button">အခက်</button>
+            </div>
+            <div class="game-stats" id="arcadeStatsBar">
+              <span class="g-stat" id="gStat1">အမှတ် <strong id="gameScore">0</strong></span>
+              <span class="g-stat" id="gStat2">Combo <strong id="gameCombo">0x</strong></span>
+              <span class="g-stat hearts" id="gameHearts">♥ ♥ ♥ ♥ ♥</span>
+            </div>
+            <button class="btn-primary" id="btnGameStart" type="button">ဂိမ်းစမည် ▶</button>
+          </div>
+        </div>
+
+        <!-- SUB-GAME 1: SENTENCE SPEED RACE (စာကြောင်း ပြိုင်ကား ဂိမ်း) -->
+        <div class="subgame-panel" id="racePanel">
+          <div class="race-track-card">
+            <div class="race-track-head">
+              <div>
+                <h2 id="raceHeading">စာကြောင်း ပြိုင်ကား ဂိမ်း (Sentence Speed Race)</h2>
+                <p id="raceSubheading">စာကြောင်းကို မှန်ကန်မြန်ဆန်စွာ ရိုက်နှိပ်ပြီး Bot ကားထက် အရင် ပန်းဝင်အောင် ပြိုင်ပါ!</p>
+              </div>
+              <div class="race-badges">
+                <span class="race-stat-pill">သင်: <strong id="raceUserWpm">0</strong> WPM</span>
+                <span class="race-stat-pill">တိကျမှု: <strong id="raceUserAcc">100%</strong></span>
+                <span class="race-stat-pill bot-pill">Bot: <strong id="raceBotTarget">20</strong> WPM</span>
+              </div>
+            </div>
+
+            <div class="race-lanes">
+              <!-- Player Lane -->
+              <div class="race-lane player-lane">
+                <div class="lane-tag">သင် (You)</div>
+                <div class="lane-road">
+                  <div class="lane-progress" id="racePlayerTrail"></div>
+                  <div class="car-sprite player-car" id="racePlayerCar" style="left: 2%;">
+                    <svg width="52" height="24" viewBox="0 0 56 26" fill="none">
+                      <path d="M5 17L10 9C12 6.5 15 5 19 5H34C38 5 41 6.5 44 9.5L51 12C53 12.8 54 14.3 54 16V19C54 20.1 53.1 21 52 21H4C2.9 21 2 20.1 2 19V18.5C2 17.6 3.5 17 5 17Z" fill="currentColor"/>
+                      <path d="M16 8.5H33L39 13H12L16 8.5Z" fill="#FFFDF9" fill-opacity="0.82"/>
+                      <circle cx="14" cy="21" r="4.2" fill="#1F1A14" stroke="#FFFDF9" stroke-width="1.5"/>
+                      <circle cx="43" cy="21" r="4.2" fill="#1F1A14" stroke="#FFFDF9" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="finish-flag" aria-hidden="true">🏁</div>
+              </div>
+
+              <!-- Bot Lane -->
+              <div class="race-lane bot-lane">
+                <div class="lane-tag">Bot</div>
+                <div class="lane-road">
+                  <div class="lane-progress bot-trail" id="raceBotTrail"></div>
+                  <div class="car-sprite bot-car" id="raceBotCar" style="left: 2%;">
+                    <svg width="52" height="24" viewBox="0 0 56 26" fill="none">
+                      <path d="M5 17L10 9C12 6.5 15 5 19 5H34C38 5 41 6.5 44 9.5L51 12C53 12.8 54 14.3 54 16V19C54 20.1 53.1 21 52 21H4C2.9 21 2 20.1 2 19V18.5C2 17.6 3.5 17 5 17Z" fill="currentColor"/>
+                      <path d="M16 8.5H33L39 13H12L16 8.5Z" fill="#FFFDF9" fill-opacity="0.72"/>
+                      <circle cx="14" cy="21" r="4.2" fill="#1F1A14" stroke="#FFFDF9" stroke-width="1.5"/>
+                      <circle cx="43" cy="21" r="4.2" fill="#1F1A14" stroke="#FFFDF9" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="finish-flag" aria-hidden="true">🏁</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Race Sentence Typing Box -->
+          <div class="race-typing-card" id="raceTypingCard">
+            <div class="race-banner hidden" id="raceBanner">
+              <div class="race-banner-inner">
+                <h3 id="raceBannerTitle">🏆 ပထမဆု ရရှိပါပြီ!</h3>
+                <p id="raceBannerMeta">42 WPM • 98% Accuracy</p>
+                <div class="race-banner-actions">
+                  <button class="btn-soft" id="btnRaceRetry" type="button">ထပ်ပြိုင်မည် ↻</button>
+                  <button class="btn-primary" id="btnRaceNext" type="button">နောက်စာကြောင်း ပြိုင်မည် →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="typing-text lang-my" id="raceTypingText"></div>
+
+            <div class="guide-bar">
+              <div class="finger-guide">
+                <span class="guide-hand-dot" id="raceHandDot"></span>
+                <span class="guide-finger-text" id="raceFingerText">စာရိုက်စတင်သည်နှင့် ပြိုင်ပွဲစပါမည်</span>
+                <span class="guide-arrow">→</span>
+                <kbd class="guide-kbd" id="raceKeyCombo">a</kbd>
+                <span class="guide-char" id="raceTargetChar">ေ</span>
+              </div>
+              <div class="race-footer-actions">
+                <button class="btn-soft" id="btnRaceNewSentence" type="button">စာကြောင်းအသစ် ↻</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-GAME 2: WORD RAIN (စာလုံးမိုး ဂိမ်း) -->
+        <div class="subgame-panel hidden" id="rainPanel">
+          <div class="game-arena" id="gameArena">
+            <div class="game-overlay" id="gameOverlay">
+              <div class="game-overlay-card">
+                <h3 id="gameOverlayTitle">စာလုံးမိုး လက်ကွက်ဂိမ်း</h3>
+                <p id="gameOverlayDesc">မြန်မာ သို့မဟုတ် English စာလုံးများ အပေါ်မှ ကျဆင်းလာပါမည်။ မှန်ကန်မြန်ဆန်စွာ ရိုက်နှိပ်ပြီး ရမှတ်များ စုဆောင်းပါ!</p>
+                <button class="btn-primary btn-lg" id="btnGameOverlayStart" type="button">စတင်ကစားမည် ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-input-bar">
+            <span class="game-prompt-badge" id="gameLangTag">မြန်မာ MM3</span>
+            <div class="game-typed-display" id="gameTypedDisplay">
+              <span class="game-placeholder">စာလုံးရိုက်ထည့်ပါ... (Esc = ရှင်းမည်)</span>
+            </div>
+            <div class="game-next-hint" id="gameNextHint"></div>
+          </div>
+        </div>
+
+        <!-- SUB-GAME 3: BALLOON POP (ပူဖောင်းဖောက် ဂိမ်း) -->
+        <div class="subgame-panel hidden" id="balloonPanel">
+          <div class="game-arena balloon-arena" id="balloonArena">
+            <div class="game-overlay" id="balloonOverlay">
+              <div class="game-overlay-card">
+                <h3 id="balloonOverlayTitle">🎈 ပူဖောင်းဖောက် လက်ကွက်ဂိမ်း</h3>
+                <p id="balloonOverlayDesc">အောက်မှ တက်လာသော ရောင်စုံပူဖောင်းများထဲမှ စာလုံးများကို အပေါ်သို့ မလွတ်သွားခင် ရိုက်နှိပ်ဖောက်ခွဲပါ! (အလွယ် = တစ်လုံးချင်း ၊ အလတ်/အခက် = စကားလုံး)</p>
+                <button class="btn-primary btn-lg" id="btnBalloonOverlayStart" type="button">စတင်ကစားမည် ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-input-bar">
+            <span class="game-prompt-badge" id="balloonLangTag">မြန်မာ MM3</span>
+            <div class="game-typed-display" id="balloonTypedDisplay">
+              <span class="game-placeholder">ပူဖောင်းထဲမှ စာလုံးကို ရိုက်ပါ... (Esc = ရှင်းမည်)</span>
+            </div>
+            <div class="game-next-hint" id="balloonNextHint"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= HAND & FINGER PLACEMENT GUIDE MODAL ================= -->
+  <div class="modal-backdrop hidden" id="handGuideModal" role="dialog" aria-modal="true" aria-labelledby="handGuideTitle">
+    <div class="modal-card hand-guide-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="handGuideTitle">✋ လက်ထားပုံ ထားနည်း လမ်းညွှန် (Finger Placement Guide)</h2>
+          <p class="modal-sub">လက်ချောင်း ၁၀ ချောင်း မှန်ကန်စွာ ထားနည်း — မြန်မာ (Pyidaungsu) နှင့် English (QWERTY)</p>
+        </div>
+        <button class="icon-btn" id="btnCloseHandGuide" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Illustrated Home-Row Hands SVG -->
+      <div class="hand-hero-box">
+        <div class="hand-svg-wrap">
+          <svg viewBox="0 0 680 185" width="100%" height="148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left and Right hand Home Row placement diagram">
+            <!-- Left Hand -->
+            <g transform="translate(24, 10)">
+              <text x="135" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" opacity="0.85">ဘယ်လက် (Left Hand)</text>
+              <!-- Palm -->
+              <rect x="48" y="96" width="166" height="68" rx="28" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.6"/>
+              <!-- L5 Pinky (A / ေ) -->
+              <rect x="46" y="44" width="32" height="64" rx="16" fill="#e06c75"/>
+              <text x="62" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">A</text>
+              <text x="62" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ေ</text>
+              <!-- L4 Ring (S / ျ) -->
+              <rect x="86" y="28" width="34" height="78" rx="17" fill="#d9822b"/>
+              <text x="103" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">S</text>
+              <text x="103" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ျ</text>
+              <!-- L3 Middle (D / ိ) -->
+              <rect x="128" y="20" width="34" height="86" rx="17" fill="#109878"/>
+              <text x="145" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D</text>
+              <text x="145" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ိ</text>
+              <!-- L2 Index (F / ် - Bump!) -->
+              <rect x="170" y="30" width="36" height="78" rx="18" fill="#2b7de9"/>
+              <text x="188" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">F</text>
+              <text x="188" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">်</text>
+              <rect x="181" y="87" width="14" height="3" rx="1.5" fill="#fff"/>
+              <!-- Left Thumb -->
+              <rect x="218" y="102" width="58" height="30" rx="15" transform="rotate(18 218 102)" fill="#938879"/>
+              <text x="247" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Space</text>
+            </g>
+
+            <!-- Center Divider -->
+            <line x1="340" y1="26" x2="340" y2="165" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="5 5" stroke-width="1.5"/>
+
+            <!-- Right Hand -->
+            <g transform="translate(362, 10)">
+              <text x="155" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" opacity="0.85">ညာလက် (Right Hand)</text>
+              <!-- Palm -->
+              <rect x="76" y="96" width="166" height="68" rx="28" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.6"/>
+              <!-- Right Thumb -->
+              <rect x="12" y="120" width="58" height="30" rx="15" transform="rotate(-18 12 120)" fill="#938879"/>
+              <text x="44" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Space</text>
+              <!-- R2 Index (J / ြ - Bump!) -->
+              <rect x="84" y="30" width="36" height="78" rx="18" fill="#0f8b8d"/>
+              <text x="102" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">J</text>
+              <text x="102" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ြ</text>
+              <rect x="95" y="87" width="14" height="3" rx="1.5" fill="#fff"/>
+              <!-- R3 Middle (K / ု) -->
+              <rect x="128" y="20" width="34" height="86" rx="17" fill="#109878"/>
+              <text x="145" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">K</text>
+              <text x="145" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ု</text>
+              <!-- R4 Ring (L / ူ) -->
+              <rect x="170" y="28" width="34" height="78" rx="17" fill="#d9822b"/>
+              <text x="187" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L</text>
+              <text x="187" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ူ</text>
+              <!-- R5 Pinky (; / း) -->
+              <rect x="212" y="44" width="32" height="64" rx="16" fill="#e06c75"/>
+              <text x="228" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">;</text>
+              <text x="228" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">း</text>
+            </g>
+          </svg>
+        </div>
+        <div class="homerow-callout">
+          <strong>အလယ်တန်း အခြေချခလုတ်များ (Home Row):</strong>
+          ဘယ်လက် <code>A (ေ)</code> <code>S (ျ)</code> <code>D (ိ)</code> <code>F (်)</code> •
+          ညာလက် <code>J (ြ)</code> <code>K (ု)</code> <code>L (ူ)</code> <code>; (း)</code> •
+          လက်မ <code>Space</code>
+        </div>
+      </div>
+
+      <!-- 10-Finger Mapping Table -->
+      <div class="finger-map-grid">
+        <div class="fmap-col">
+          <h3>ဘယ်လက် ခလုတ်တာဝန်များ (Left Hand)</h3>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-l5)"></span><strong>လက်သန်း (Pinky)</strong><span><code>1 Q A Z</code> • ၁ ဆ ေ ဖ • Left Shift</span></div>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-l4)"></span><strong>လက်သူကြွယ် (Ring)</strong><span><code>2 W S X</code> • ၂ တ ျ ထ</span></div>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-l3)"></span><strong>လက်ခလယ် (Middle)</strong><span><code>3 E D C</code> • ၃ န ိ ခ</span></div>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-l2)"></span><strong>လက်ညှိုး (Index — F)</strong><span><code>4 5 R T F G V B</code> • ၄ ၅ မ အ ် ါ လ ဘ</span></div>
+        </div>
+        <div class="fmap-col">
+          <h3>ညာလက် ခလုတ်တာဝန်များ (Right Hand)</h3>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-r2)"></span><strong>လက်ညှိုး (Index — J)</strong><span><code>6 7 Y U H J N M</code> • ၆ ၇ ပ က ့ ြ ည ာ</span></div>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-r3)"></span><strong>လက်ခလယ် (Middle)</strong><span><code>8 I K ,</code> • ၈ င ု ယ</span></div>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-r4)"></span><strong>လက်သူကြွယ် (Ring)</strong><span><code>9 O L .</code> • ၉ သ ူ .</span></div>
+          <div class="fmap-row"><span class="fswatch" style="background:var(--f-r5)"></span><strong>လက်သန်း (Pinky)</strong><span><code>0 P [ ] ; ' /</code> • ၀ စ ဟ ဩ း ။ • Enter/⌫</span></div>
+        </div>
+      </div>
+
+      <!-- 5 Practical Rules -->
+      <div class="posture-tips">
+        <h3>မှန်ကန်သော လက်ထားနည်း နှင့် လေ့ကျင့်နည်း ၅ ချက်</h3>
+        <ol>
+          <li><strong>အဖုလေး ၂ ခုကို စမ်းပါ:</strong> ကီးဘုတ်ပေါ်ရှိ <code>F</code> (်) နှင့် <code>J</code> (ြ) ခလုတ်ပေါ်က အဖုလေးပေါ်တွင် ဘယ်/ညာ လက်ညှိုးနှစ်ချောင်း အမြဲအခြေချထားပါ။</li>
+          <li><strong>အလယ်တန်း ပြန်ယူပါ:</strong> အပေါ်တန်း သို့မဟုတ် အောက်တန်း ခလုတ်နှိပ်ပြီးတိုင်း လက်ချောင်းများကို အလယ်တန်း (Home Row) သို့ ပြန်ယူပါ။</li>
+          <li><strong>ဆန့်ကျင်ဘက် Shift သုံးပါ:</strong> ညာလက်အက္ခရာ Shift နှိပ်ရန် <strong>ဘယ် Shift</strong> ကိုသုံးပြီး၊ ဘယ်လက်အက္ခရာအတွက် <strong>ညာ Shift</strong> ကိုသုံးပါ။</li>
+          <li><strong>ကီးဘုတ်မကြည့်ဘဲ ရိုက်ပါ:</strong> လက်ကွက်ကို ငုံ့မကြည့်ဘဲ စခရင်ပေါ်က ရွှေရောင်မီးလင်းနေသော ခလုတ်လမ်းညွှန်ကိုသာ ကြည့်၍ ရိုက်ပါ။</li>
+          <li><strong>တိကျမှုကို ဦးစားပေးပါ:</strong> အစပိုင်းတွင် ဖြည်းဖြည်းနှင့် မှန်မှန်ရိုက်ပါ — မှန်ကန်မှု ၉၅% ကျော်လာသည်နှင့် အမြန်နှုန်း အလိုအလျောက် တက်လာပါမည်။</li>
+        </ol>
+      </div>
+
+      <div class="hand-guide-footer">
+        <label class="toggle-row">
+          <input type="checkbox" id="chkFingerColors" checked />
+          <span>ကီးဘုတ်ပေါ်တွင် လက်ချောင်းအရောင်ဇုန်များ ပြသမည် (Show Finger Colors on Keyboard)</span>
+        </label>
+        <button class="btn-primary" id="btnCloseHandGuideOk" type="button">နားလည်ပါပြီ — လေ့ကျင့်မည် ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completion Results Modal -->
+  <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-card result-card">
+      <div class="stars-row" id="resultStars">★★★</div>
+      <h2 id="resultTitle">အလွန်ကောင်းမွန်ပါသည်!</h2>
+      <p class="result-subtitle" id="resultSubtitle">သင်ခန်းစာ ပြီးမြောက်ပါပြီ</p>
+
+      <div class="result-grid">
+        <div class="res-box">
+          <span class="res-num" id="resWpm">0</span>
+          <span class="res-lbl">WPM (အမြန်နှုန်း)</span>
+        </div>
+        <div class="res-box">
+          <span class="res-num" id="resAcc">100%</span>
+          <span class="res-lbl">တိကျမှု (Accuracy)</span>
+        </div>
+        <div class="res-box">
+          <span class="res-num" id="resCpm">0</span>
+          <span class="res-lbl">CPM (စာလုံး/မိနစ်)</span>
+        </div>
+        <div class="res-box">
+          <span class="res-num" id="resTime">0s</span>
+          <span class="res-lbl">ကြာချိန်</span>
+        </div>
+      </div>
+
+      <div class="weak-keys-box hidden" id="weakKeysBox">
+        <span class="weak-label">ထပ်မံလေ့ကျင့်သင့်သော ခလုတ်များ:</span>
+        <div class="weak-chips" id="weakChips"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-soft" id="btnModalRetry" type="button">ပြန်လေ့ကျင့်မည် ↻</button>
+        <button class="btn-primary" id="btnModalNext" type="button">နောက်သင်ခန်းစာ →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats & Progress Modal -->
+  <div class="modal-backdrop hidden" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="modal-card stats-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="statsTitle">တိုးတက်မှု မှတ်တမ်း (Progress &amp; Stats)</h2>
+          <p class="modal-sub">သင်၏ မြန်မာ နှင့် English လက်ကွက် မှတ်တမ်းများ</p>
+        </div>
+        <button class="icon-btn" id="btnCloseStats" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="stats-summary-grid">
+        <div class="summary-tile">
+          <span class="s-label">မြန်မာ အမြင့်ဆုံး WPM</span>
+          <strong class="s-val" id="statBestMy">0</strong>
+        </div>
+        <div class="summary-tile">
+          <span class="s-label">English Best WPM</span>
+          <strong class="s-val" id="statBestEn">0</strong>
+        </div>
+        <div class="summary-tile">
+          <span class="s-label">စုစုပေါင်း လေ့ကျင့်မှု</span>
+          <strong class="s-val" id="statTotalSessions">0</strong>
+        </div>
+        <div class="summary-tile">
+          <span class="s-label">ပျမ်းမျှ တိကျမှု</span>
+          <strong class="s-val" id="statAvgAcc">0%</strong>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <h3>နောက်ဆုံး လေ့ကျင့်မှု WPM ဇယား</h3>
+        <div class="wpm-chart" id="wpmChart"></div>
+      </div>
+
+      <div class="history-section">
+        <h3>မကြာသေးမီ မှတ်တမ်းများ</h3>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="myanmar_engine.js"></script>
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
